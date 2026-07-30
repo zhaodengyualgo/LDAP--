@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-label="SkillHub 核心数据模型 ER 图">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5f6f89"/></marker>
+    <style><![CDATA[
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #29415f; stroke-width: 1.5; rx: 8; }
+      .title { font: 700 15px 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; fill: #10243e; }
+      .line { font: 12px 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; fill: #334155; }
+      .edge { font: 11px 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; fill: #475569; paint-order: stroke; stroke: #f8fafc; stroke-width: 4px; }
+      .caption { font: 700 22px 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; fill: #10243e; }
+      .note { font: 12px 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; fill: #64748b; }
+    ]]></style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1240" height="760"/>
+  <text x="40" y="28" class="caption">SkillHub 核心数据模型 ER 图</text>
+  <text x="365" y="28" class="note">只展开核心业务关系；审计、通知和补偿表以汇总节点表示。</text>
+  <path d="M 145 100 L 145 285" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="145" y="186.5" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 145 100 L 440 270" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="292.5" y="179" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 145 100 L 760 117.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="452.5" y="102.75" text-anchor="middle" class="edge">owner</text>
+  <path d="M 145 285 L 145 467.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="145" y="370.25" text-anchor="middle" class="edge">role binding</text>
+  <path d="M 440 105 L 440 270" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="440" y="181.5" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 440 105 L 760 117.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="600" y="105.25" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 760 117.5 L 1082.5 122.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="921.25" y="114" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 760 117.5 L 760 307.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="760" y="206.5" text-anchor="middle" class="edge">1:1</text>
+  <path d="M 1082.5 122.5 L 1082.5 327.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="1082.5" y="219" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 760 117.5 L 760 472.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="760" y="289" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 145 100 L 760 472.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="452.5" y="280.25" text-anchor="middle" class="edge">1:N</text>
+  <path d="M 760 117.5 L 1082.5 502.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="921.25" y="304" text-anchor="middle" class="edge">N:M</text>
+  <path d="M 1082.5 502.5 L 760 117.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="921.25" y="304" text-anchor="middle" class="edge">skill_label</text>
+  <path d="M 1082.5 122.5 L 440 487.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="761.25" y="299" text-anchor="middle" class="edge">review</text>
+  <path d="M 760 117.5 L 440 487.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="600" y="296.5" text-anchor="middle" class="edge">report/promotion</text>
+  <path d="M 145 100 L 440 487.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="292.5" y="287.75" text-anchor="middle" class="edge">submit/review</text>
+  <path d="M 145 100 L 150 647.5" stroke="#5f6f89" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="147.5" y="367.75" text-anchor="middle" class="edge">recipient/actor</text>
+  <rect class="box" x="40" y="40" width="210" height="120"/>
+  <text class="title" x="54" y="65">user_account</text>
+  <text class="line" x="54" y="91">PK id</text>
+  <text class="line" x="54" y="109">status</text>
+  <text class="line" x="54" y="127">system_account</text>
+  <rect class="box" x="40" y="210" width="210" height="150"/>
+  <text class="title" x="54" y="235">身份与认证</text>
+  <text class="line" x="54" y="261">identity_binding</text>
+  <text class="line" x="54" y="279">api_token</text>
+  <text class="line" x="54" y="297">local_credential</text>
+  <text class="line" x="54" y="315">password_reset_request</text>
+  <rect class="box" x="40" y="410" width="210" height="115"/>
+  <text class="title" x="54" y="435">RBAC</text>
+  <text class="line" x="54" y="461">role</text>
+  <text class="line" x="54" y="479">permission</text>
+  <text class="line" x="54" y="497">role_permission</text>
+  <rect class="box" x="330" y="40" width="220" height="130"/>
+  <text class="title" x="344" y="65">namespace</text>
+  <text class="line" x="344" y="91">PK id</text>
+  <text class="line" x="344" y="109">slug</text>
+  <text class="line" x="344" y="127">type/status</text>
+  <rect class="box" x="330" y="215" width="220" height="110"/>
+  <text class="title" x="344" y="240">namespace_member</text>
+  <text class="line" x="344" y="266">FK namespace_id</text>
+  <text class="line" x="344" y="284">FK user_id</text>
+  <text class="line" x="344" y="302">role</text>
+  <rect class="box" x="640" y="40" width="240" height="155"/>
+  <text class="title" x="654" y="65">skill</text>
+  <text class="line" x="654" y="91">PK id</text>
+  <text class="line" x="654" y="109">FK namespace_id</text>
+  <text class="line" x="654" y="127">FK owner_id</text>
+  <text class="line" x="654" y="145">visibility/status</text>
+  <text class="line" x="654" y="163">latest_version_id</text>
+  <rect class="box" x="960" y="40" width="245" height="165"/>
+  <text class="title" x="974" y="65">skill_version</text>
+  <text class="line" x="974" y="91">PK id</text>
+  <text class="line" x="974" y="109">FK skill_id</text>
+  <text class="line" x="974" y="127">version/status</text>
+  <text class="line" x="974" y="145">metadata/manifest</text>
+  <text class="line" x="974" y="163">bundle/download ready</text>
+  <rect class="box" x="960" y="265" width="245" height="125"/>
+  <text class="title" x="974" y="290">版本附属</text>
+  <text class="line" x="974" y="316">skill_file</text>
+  <text class="line" x="974" y="334">skill_tag</text>
+  <text class="line" x="974" y="352">skill_version_stats</text>
+  <text class="line" x="974" y="370">security_audit</text>
+  <rect class="box" x="640" y="255" width="240" height="105"/>
+  <text class="title" x="654" y="280">skill_search_document</text>
+  <text class="line" x="654" y="306">FK skill_id</text>
+  <text class="line" x="654" y="324">search_vector</text>
+  <text class="line" x="654" y="342">semantic_vector</text>
+  <rect class="box" x="640" y="410" width="240" height="125"/>
+  <text class="title" x="654" y="435">社交关系</text>
+  <text class="line" x="654" y="461">skill_star</text>
+  <text class="line" x="654" y="479">skill_rating</text>
+  <text class="line" x="654" y="497">skill_subscription</text>
+  <rect class="box" x="960" y="440" width="245" height="125"/>
+  <text class="title" x="974" y="465">标签体系</text>
+  <text class="line" x="974" y="491">label_definition</text>
+  <text class="line" x="974" y="509">label_translation</text>
+  <text class="line" x="974" y="527">skill_label</text>
+  <rect class="box" x="330" y="410" width="220" height="155"/>
+  <text class="title" x="344" y="435">治理审核</text>
+  <text class="line" x="344" y="461">review_task</text>
+  <text class="line" x="344" y="479">promotion_request</text>
+  <text class="line" x="344" y="497">skill_report</text>
+  <text class="line" x="344" y="515">profile_change_request</text>
+  <rect class="box" x="40" y="585" width="220" height="125"/>
+  <text class="title" x="54" y="610">通知/审计/幂等</text>
+  <text class="line" x="54" y="636">notification</text>
+  <text class="line" x="54" y="654">user_notification</text>
+  <text class="line" x="54" y="672">audit_log</text>
+  <text class="line" x="54" y="690">idempotency_record</text>
+</svg>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">SkillHub Maven 内部模块依赖图</title>
+  <desc id="desc">仅展示 server/pom.xml 中项目自有模块之间的 Maven 直接依赖。箭头从依赖发起模块指向被依赖模块；未发现循环依赖。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .page { fill: #f8fafc; }
+      .title { font: 700 30px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 14px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #475569; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #64748b; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; rx: 20; }
+      .module { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.4; rx: 14; }
+      .module-core { fill: #ecfdf5; stroke: #10b981; }
+      .module-adapter { fill: #f5f3ff; stroke: #8b5cf6; }
+      .module-title { font: 700 15px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #0f172a; }
+      .module-text { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #334155; }
+      .layer-title { font: 700 13px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #475569; }
+      .edge { fill: none; stroke: #334155; stroke-width: 1.6; marker-end: url(#arrow); }
+      .edge-soft { fill: none; stroke: #64748b; stroke-width: 1.35; marker-end: url(#arrow); }
+      .edge-cycle { fill: none; stroke: #dc2626; stroke-width: 2.2; marker-end: url(#arrow-red); }
+      .legend-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .legend-text { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #334155; }
+      .badge-ok { fill: #dcfce7; stroke: #22c55e; stroke-width: 1; rx: 13; }
+      .badge-text { font: 700 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #166534; }
+    </style>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1280" height="820"/>
+
+  <text class="title" x="70" y="58">SkillHub Maven 内部模块依赖图</text>
+  <text class="subtitle" x="70" y="86">来源：server/pom.xml 与各子模块 pom.xml；只展示 com.iflytek.skillhub 下的项目自有模块。</text>
+  <rect class="badge-ok" x="1030" y="42" width="180" height="28"/>
+  <text class="badge-text" x="1051" y="61">未发现循环依赖</text>
+
+  <rect class="panel" x="70" y="125" width="1140" height="610"/>
+
+  <text class="layer-title" x="100" y="166">应用入口层</text>
+  <text class="layer-title" x="100" y="326">能力与适配层</text>
+  <text class="layer-title" x="100" y="540">核心领域与底层 SPI</text>
+
+  <!-- Edges: from dependent module to dependency module -->
+  <path class="edge" d="M 640 245 C 510 265, 350 285, 300 330"/>
+  <path class="edge" d="M 640 245 C 605 275, 560 285, 530 330"/>
+  <path class="edge" d="M 640 245 C 690 276, 745 286, 785 330"/>
+  <path class="edge" d="M 640 245 C 805 270, 920 290, 1010 330"/>
+  <path class="edge" d="M 640 245 C 660 330, 650 450, 640 535"/>
+
+  <path class="edge-soft" d="M 300 450 C 345 505, 470 525, 560 555"/>
+  <path class="edge-soft" d="M 530 450 C 560 500, 588 516, 615 535"/>
+  <path class="edge-soft" d="M 530 450 C 600 456, 705 455, 785 450"/>
+  <path class="edge-soft" d="M 785 450 C 742 500, 690 520, 650 535"/>
+  <path class="edge-soft" d="M 785 450 C 850 454, 930 454, 1010 450"/>
+  <path class="edge-soft" d="M 1010 450 C 920 514, 770 535, 690 560"/>
+  <path class="edge-soft" d="M 640 635 C 645 662, 645 680, 645 700"/>
+
+  <!-- Modules -->
+  <rect class="module" x="520" y="165" width="240" height="80"/>
+  <text class="module-title" x="590" y="195">skillhub-app</text>
+  <text class="module-text" x="545" y="216">Spring Boot 应用入口、REST API、</text>
+  <text class="module-text" x="545" y="234">DTO、工作流编排和兼容层。</text>
+
+  <rect class="module module-adapter" x="180" y="330" width="240" height="120"/>
+  <text class="module-title" x="244" y="360">skillhub-auth</text>
+  <text class="module-text" x="205" y="382">认证授权、OAuth2、Device Flow、</text>
+  <text class="module-text" x="205" y="400">API Token、RBAC 和账户合并。</text>
+  <text class="note" x="205" y="426">依赖：skillhub-domain</text>
+
+  <rect class="module module-adapter" x="410" y="330" width="240" height="120"/>
+  <text class="module-title" x="467" y="360">skillhub-search</text>
+  <text class="module-text" x="435" y="382">搜索 SPI 与 PostgreSQL 全文搜索</text>
+  <text class="module-text" x="435" y="400">查询实现。</text>
+  <text class="note" x="435" y="426">依赖：domain、infra</text>
+
+  <rect class="module module-adapter" x="665" y="330" width="240" height="120"/>
+  <text class="module-title" x="721" y="360">skillhub-infra</text>
+  <text class="module-text" x="690" y="382">JPA Repository、持久化实现和</text>
+  <text class="module-text" x="690" y="400">基础设施技术适配。</text>
+  <text class="note" x="690" y="426">依赖：domain、notification</text>
+
+  <rect class="module module-adapter" x="890" y="330" width="240" height="120"/>
+  <text class="module-title" x="938" y="360">skillhub-notification</text>
+  <text class="module-text" x="915" y="382">SSE、邮件与治理事件通知能力。</text>
+  <text class="note" x="915" y="426">依赖：skillhub-domain</text>
+
+  <rect class="module module-core" x="520" y="555" width="240" height="80"/>
+  <text class="module-title" x="570" y="585">skillhub-domain</text>
+  <text class="module-text" x="545" y="606">技能、版本、命名空间、审核、</text>
+  <text class="module-text" x="545" y="624">治理、审计与业务规则核心。</text>
+
+  <rect class="module module-core" x="520" y="700" width="240" height="70"/>
+  <text class="module-title" x="570" y="728">skillhub-storage</text>
+  <text class="module-text" x="545" y="750">对象存储 SPI：本地文件、S3、MinIO。</text>
+
+  <!-- Legend -->
+  <rect class="legend-box" x="815" y="150" width="355" height="110"/>
+  <text class="module-title" x="840" y="178">图例</text>
+  <line x1="840" y1="202" x2="910" y2="202" class="edge"/>
+  <text class="legend-text" x="925" y="206">普通内部依赖</text>
+  <line x1="840" y1="230" x2="910" y2="230" class="edge-cycle"/>
+  <text class="legend-text" x="925" y="234">循环依赖边；本次没有出现</text>
+
+  <text class="note" x="90" y="775">边方向说明：A → B 表示 Maven POM 中 A 直接依赖 B。外部库、父 POM dependencyManagement 和非项目模块未绘制。</text>
+</svg>

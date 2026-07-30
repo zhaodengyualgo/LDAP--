@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1040" viewBox="0 0 1500 1040" role="img" aria-labelledby="title desc">
+  <title id="title">SkillHub 外部依赖梳理图</title>
+  <desc id="desc">综合 pom.xml、application.yml 和 README，把 SkillHub 的对外依赖分为关键 Java 依赖、中间件、外部 API 三类展示。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .page { fill: #f8fafc; }
+      .title { font: 700 30px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 14px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #475569; }
+      .hub { fill: #ffffff; stroke: #0f172a; stroke-width: 1.8; rx: 18; }
+      .hub-title { font: 700 18px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #0f172a; }
+      .hub-text { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #475569; }
+      .panel { fill: #ffffff; stroke-width: 1.5; rx: 18; }
+      .panel-blue { stroke: #60a5fa; }
+      .panel-green { stroke: #34d399; }
+      .panel-purple { stroke: #a78bfa; }
+      .panel-title { font: 700 18px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #111827; }
+      .panel-note { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #64748b; }
+      .card { stroke-width: 1.2; rx: 12; }
+      .card-blue { fill: #eff6ff; stroke: #60a5fa; }
+      .card-green { fill: #ecfdf5; stroke: #34d399; }
+      .card-purple { fill: #f5f3ff; stroke: #a78bfa; }
+      .card-title { font: 700 14px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #111827; }
+      .card-text { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #334155; }
+      .source { font: 400 11px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #64748b; }
+      .edge-blue { fill: none; stroke: #2563eb; stroke-width: 1.5; marker-end: url(#arrow-blue); }
+      .edge-green { fill: none; stroke: #059669; stroke-width: 1.5; marker-end: url(#arrow-green); }
+      .edge-purple { fill: none; stroke: #7c3aed; stroke-width: 1.5; marker-end: url(#arrow-purple); }
+      .legend { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .legend-text { font: 400 12px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="page" width="1500" height="1040"/>
+
+  <text class="title" x="70" y="58">SkillHub 外部依赖梳理图</text>
+  <text class="subtitle" x="70" y="86">综合 `pom.xml`、`application.yml`、README / Compose 配置：只画项目对外依赖，不展开项目内部模块。</text>
+
+  <rect class="hub" x="570" y="130" width="360" height="112"/>
+  <text class="hub-title" x="662" y="166">SkillHub Server</text>
+  <text class="hub-text" x="606" y="190">Spring Boot 3.2.3 / Java 21 多模块后端</text>
+  <text class="hub-text" x="604" y="210">提供技能注册、发布、搜索、治理、认证、存储与通知</text>
+
+  <path class="edge-blue" d="M 640 242 C 520 300, 320 320, 255 365"/>
+  <path class="edge-green" d="M 750 242 C 750 300, 750 325, 750 365"/>
+  <path class="edge-purple" d="M 860 242 C 990 300, 1165 320, 1235 365"/>
+
+  <rect class="panel panel-blue" x="55" y="330" width="440" height="610"/>
+  <text class="panel-title" x="85" y="365">关键 Java 依赖</text>
+  <text class="panel-note" x="85" y="388">来自 server 父 POM 和各子模块 POM；过滤掉项目内模块与测试库。</text>
+
+  <rect class="card card-blue" x="85" y="420" width="380" height="72"/>
+  <text class="card-title" x="110" y="445">Spring Boot Web / WebFlux</text>
+  <text class="card-text" x="110" y="464">REST API、MVC 控制器、兼容接口和少量响应式 HTTP 客户端。</text>
+  <text class="source" x="110" y="482">POM: spring-boot-starter-web, webflux</text>
+
+  <rect class="card card-blue" x="85" y="510" width="380" height="72"/>
+  <text class="card-title" x="110" y="535">Spring Data JPA + Hibernate</text>
+  <text class="card-text" x="110" y="554">领域实体、Repository、事务和 PostgreSQL 持久化。</text>
+  <text class="source" x="110" y="572">POM: data-jpa, hibernate-core, jakarta.persistence-api</text>
+
+  <rect class="card card-blue" x="85" y="600" width="380" height="72"/>
+  <text class="card-title" x="110" y="625">Spring Security + OAuth2 Client</text>
+  <text class="card-text" x="110" y="644">Web 登录、OAuth2/OIDC 接入、RBAC 和安全策略。</text>
+  <text class="source" x="110" y="662">POM: starter-security, starter-oauth2-client</text>
+
+  <rect class="card card-blue" x="85" y="690" width="380" height="72"/>
+  <text class="card-title" x="110" y="715">Redis / Session / Redisson</text>
+  <text class="card-text" x="110" y="734">会话存储、缓存、分布式锁、限流和幂等控制。</text>
+  <text class="source" x="110" y="752">POM: data-redis, spring-session-data-redis, redisson</text>
+
+  <rect class="card card-blue" x="85" y="780" width="380" height="72"/>
+  <text class="card-title" x="110" y="805">Flyway + PostgreSQL JDBC</text>
+  <text class="card-text" x="110" y="824">数据库迁移、连接 PostgreSQL、启动时校验 schema。</text>
+  <text class="source" x="110" y="842">POM: flyway-core, flyway-database-postgresql, postgresql</text>
+
+  <rect class="card card-blue" x="85" y="870" width="380" height="52"/>
+  <text class="card-title" x="110" y="895">AWS SDK S3 / STS</text>
+  <text class="card-text" x="110" y="914">适配 S3、MinIO、阿里云 OSS 等对象存储。</text>
+
+  <rect class="card card-blue" x="85" y="940" width="380" height="52"/>
+  <text class="card-title" x="110" y="965">观测与辅助库</text>
+  <text class="card-text" x="110" y="984">Actuator、Micrometer Prometheus、springdoc、Jackson、SnakeYAML、Jieba、diff-utils。</text>
+
+  <rect class="panel panel-green" x="530" y="330" width="440" height="610"/>
+  <text class="panel-title" x="560" y="365">中间件 / 运行支撑</text>
+  <text class="panel-note" x="560" y="388">来自 application.yml、README、docker-compose.yml 和 compose.release.yml。</text>
+
+  <rect class="card card-green" x="560" y="420" width="380" height="72"/>
+  <text class="card-title" x="585" y="445">PostgreSQL 16</text>
+  <text class="card-text" x="585" y="464">主业务数据库；承载用户、技能、版本、审核、审计等数据。</text>
+  <text class="source" x="585" y="482">application.yml: spring.datasource；README: PostgreSQL 16</text>
+
+  <rect class="card card-green" x="560" y="510" width="380" height="72"/>
+  <text class="card-title" x="585" y="535">Redis 7</text>
+  <text class="card-text" x="585" y="554">Spring Session、下载限流、扫描流、锁和幂等支撑。</text>
+  <text class="source" x="585" y="572">application.yml: spring.data.redis, spring.session</text>
+
+  <rect class="card card-green" x="560" y="600" width="380" height="72"/>
+  <text class="card-title" x="585" y="625">对象存储：Local / S3 / MinIO</text>
+  <text class="card-text" x="585" y="644">保存技能包和下载对象；开发可本地文件，生产推荐 S3/OSS。</text>
+  <text class="source" x="585" y="662">application.yml: skillhub.storage；README: S3 / MinIO</text>
+
+  <rect class="card card-green" x="560" y="690" width="380" height="72"/>
+  <text class="card-title" x="585" y="715">skill-scanner 服务</text>
+  <text class="card-text" x="585" y="734">Python/FastAPI 安全扫描器；后端通过 HTTP 或上传模式调用。</text>
+  <text class="source" x="585" y="752">application.yml: skillhub.security.scanner.base-url</text>
+
+  <rect class="card card-green" x="560" y="780" width="380" height="72"/>
+  <text class="card-title" x="585" y="805">Nginx / Web 容器</text>
+  <text class="card-text" x="585" y="824">托管前端静态资源，并反向代理 /api、/oauth2、/.well-known。</text>
+  <text class="source" x="585" y="842">compose.release.yml: web service；README: Nginx 架构图</text>
+
+  <rect class="card card-green" x="560" y="870" width="380" height="72"/>
+  <text class="card-title" x="585" y="895">Prometheus + Grafana</text>
+  <text class="card-text" x="585" y="914">可选监控栈；抓取 Actuator Prometheus 指标并展示面板。</text>
+  <text class="source" x="585" y="932">README: monitoring/ Prometheus + Grafana</text>
+
+  <rect class="panel panel-purple" x="1005" y="330" width="440" height="610"/>
+  <text class="panel-title" x="1035" y="365">外部 API / 第三方服务</text>
+  <text class="panel-note" x="1035" y="388">来自 application.yml、.env.release.example、README 和内置技能清单。</text>
+
+  <rect class="card card-purple" x="1035" y="420" width="380" height="72"/>
+  <text class="card-title" x="1060" y="445">GitHub OAuth / UserInfo</text>
+  <text class="card-text" x="1060" y="464">OAuth 登录与用户资料读取；默认 user-info-uri 指向 api.github.com。</text>
+  <text class="source" x="1060" y="482">application.yml: spring.security.oauth2.client.provider.github</text>
+
+  <rect class="card card-purple" x="1035" y="510" width="380" height="72"/>
+  <text class="card-title" x="1060" y="535">GitLab OAuth / UserInfo</text>
+  <text class="card-text" x="1060" y="554">可配置 GitLab.com 或自建 GitLab 的授权、令牌和用户信息接口。</text>
+  <text class="source" x="1060" y="572">application.yml: OAUTH2_GITLAB_BASE_URI</text>
+
+  <rect class="card card-purple" x="1035" y="600" width="380" height="72"/>
+  <text class="card-title" x="1060" y="625">OIDC 身份提供商</text>
+  <text class="card-text" x="1060" y="644">可接 Keycloak、Okta、Azure AD 等，用 issuer-uri 完成登录集成。</text>
+  <text class="source" x="1060" y="662">.env.release.example: SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_*</text>
+
+  <rect class="card card-purple" x="1035" y="690" width="380" height="72"/>
+  <text class="card-title" x="1060" y="715">SMTP 邮件服务</text>
+  <text class="card-text" x="1060" y="734">用于密码重置验证码、通知邮件等发送能力。</text>
+  <text class="source" x="1060" y="752">application.yml: spring.mail；.env.release.example: SPRING_MAIL_*</text>
+
+  <rect class="card card-purple" x="1035" y="780" width="380" height="72"/>
+  <text class="card-title" x="1060" y="805">S3 兼容云存储 API</text>
+  <text class="card-text" x="1060" y="824">生产可接 AWS S3、阿里云 OSS 或其他 S3-compatible endpoint。</text>
+  <text class="source" x="1060" y="842">application.yml: SKILLHUB_STORAGE_S3_*；README: OSS / S3</text>
+
+  <rect class="card card-purple" x="1035" y="870" width="380" height="72"/>
+  <text class="card-title" x="1060" y="895">安全扫描外部能力</text>
+  <text class="card-text" x="1060" y="914">可选 LLM、AI Defense、VirusTotal 等扫描器插件/远端服务。</text>
+  <text class="source" x="1060" y="932">application.yml: scanner analyzers；compose: SKILL_SCANNER_LLM_*</text>
+
+  <rect class="card card-purple" x="1035" y="960" width="380" height="52"/>
+  <text class="card-title" x="1060" y="985">内置技能包 CDN / Agent 平台</text>
+  <text class="card-text" x="1060" y="1004">内置技能从 openstorage CDN 拉取；对接 OpenClaw、Hermes、AstronClaw、Loomy。</text>
+
+  <rect class="legend" x="70" y="965" width="850" height="44"/>
+  <circle cx="95" cy="987" r="7" fill="#eff6ff" stroke="#60a5fa"/>
+  <text class="legend-text" x="112" y="991">关键 Java 依赖</text>
+  <circle cx="245" cy="987" r="7" fill="#ecfdf5" stroke="#34d399"/>
+  <text class="legend-text" x="262" y="991">中间件 / 运行支撑</text>
+  <circle cx="435" cy="987" r="7" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text class="legend-text" x="452" y="991">外部 API / 第三方服务</text>
+  <text class="legend-text" x="640" y="991">注：测试依赖、Maven 插件和项目内部模块未绘制。</text>
+</svg>
